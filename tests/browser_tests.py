@@ -124,12 +124,18 @@ def serve(directory):
 
 def watch(page):
     """Collect policy violations and errors on a page."""
-    log = {"csp": [], "errors": []}
+    log = {"csp": [], "csp_other_sites": [], "errors": []}
 
     def on_console(msg):
         t = msg.text
         if "Content Security Policy" in t or "Content-Security-Policy" in t:
-            log["csp"].append(t)
+            # Embedded frames from other sites (the YouTube player) report breaches of
+            # their own policy here too. Only breaches of our pages' policy count.
+            where = (msg.location or {}).get("url") or ""
+            if where and urllib.parse.urlsplit(where).netloc != urllib.parse.urlsplit(page.url).netloc:
+                log["csp_other_sites"].append(t)
+            else:
+                log["csp"].append(t)
         elif msg.type == "error":
             log["errors"].append(t)
     page.on("console", on_console)

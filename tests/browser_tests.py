@@ -151,7 +151,7 @@ def axe_scan(page, axe_path, g, name):
 
 PAGES = [("home", "/"), ("sample", "/sample/"), ("privacy", "/privacy/"), ("level-setting", "/level-setting/"),
          ("reading-check", "/level-setting/reading/"), ("math-check", "/level-setting/math/"),
-         ("dig-site", "/games/dig-site/")]
+         ("dig-site", "/games/dig-site/"), ("research", "/research/")]
 # The Dig Site game has its own dig-site colors.
 LIGHT_BG = {"dig-site": "rgb(233, 239, 233)"}
 DARK_BG = {"dig-site": "rgb(21, 25, 22)"}

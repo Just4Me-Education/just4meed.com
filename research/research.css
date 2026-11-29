@@ -27,13 +27,13 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 .j4m{background:var(--leaf-soft);color:var(--ink);border-radius:10px;padding:10px 14px;margin-top:12px}
 .j4m strong{color:var(--leaf-ink)}
 sup{line-height:0;font-size:12px}
-sup a{text-decoration:none;font-weight:700}
+sup a{font-weight:700;text-underline-offset:1px}
 .none{color:var(--ink-soft)}
 .refs h2{margin-bottom:6px}
 .refs ol{padding-left:28px;font-size:15px;margin:0}
 .refs li{margin:6px 0;scroll-margin-top:90px}
 .refs li:target{background:var(--sky-soft);border-radius:6px}
-.refs .up{text-decoration:none;margin-right:4px}
+.refs .up{margin-right:4px}
 .further h3{font-family:var(--font-display);font-size:17px;margin:16px 0 4px}
 .further ul{padding-left:20px;font-size:15px;margin:0}
 .further li{margin:6px 0}
